@@ -80,7 +80,7 @@ void loop() {
             int value = data.substring(8).toInt();
             if (value == 1) {
                 closeGripper();
-            } else if (value == 1) {
+            } else if (value == 0) {
                 openGripper();
             } else {
                 moveGripper(value);
@@ -92,13 +92,22 @@ void loop() {
         }
 
         if (data.startsWith("position")) {
-            // Extract the x, y, z coordinates from the string
+            // Extract x, y, z and an optional grip angle: "position x,y,z[,gripAngle]"
             int firstComma = data.indexOf(',');
             int secondComma = data.indexOf(',', firstComma + 1);
+            int thirdComma = data.indexOf(',', secondComma + 1);
             float x = data.substring(9, firstComma).toFloat();
             float y = data.substring(firstComma + 1, secondComma).toFloat();
-            float z = data.substring(secondComma + 1).toFloat();
-            float gripAngle = data.substring(secondComma + 1).toFloat();
+            float z;
+            float gripAngle = 0; // radians, from horizontal
+
+            if (thirdComma == -1) {
+                z = data.substring(secondComma + 1).toFloat();
+            } else {
+                z = data.substring(secondComma + 1, thirdComma).toFloat();
+                // Grip angle is sent in degrees like the other commands; solveRZ expects radians
+                gripAngle = data.substring(thirdComma + 1).toFloat() * PI / 180;
+            }
 
             // Move the arm to the specified position
             moveToPosition(x, y, z, gripAngle);

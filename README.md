@@ -119,7 +119,7 @@ const float gripperLengthOpen = 58.0;
 4. Open the Serial Monitor at **9600 baud** with line ending set to _Newline_;
 5. Point the HuskyLens at an object and press its learn button. The arm starts following the object.
 
-While an object is learned, these commands can be sent from the Serial Monitor: `base <angle>`, `shoulder <angle>`, `elbow <angle>`, `wrist <angle>`, `hand <angle>`, `gripper <angle>`, `grab`, `reset` and `position <x>,<y>,<z>`.
+While an object is learned, these commands can be sent from the Serial Monitor: `base <angle>`, `shoulder <angle>`, `elbow <angle>`, `wrist <angle>`, `hand <angle>`, `gripper <angle>`, `grab`, `reset` and `position <x>,<y>,<z>[,<gripAngle>]`. For `gripper`, `1` closes and `0` opens; any other value is an angle. The optional grip angle is in degrees from horizontal and defaults to 0.
 
 ## License
 
